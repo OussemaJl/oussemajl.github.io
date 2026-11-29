@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oussema Jelloul — Responsable SAV · Monétique &amp; IT</title>
+<meta name="description" content="Portfolio d’Oussema Jelloul, Responsable SAV chez Akeed : terminaux de paiement (TPE), SDK, bornes de paiement, infrastructure et sécurité IT.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#050a14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Cairo:wght@400;600;700;800&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050a14; --bg2:#0a1220; --panel:rgba(255,255,255,.035); --line:rgba(120,190,255,.14);
+  --txt:#e6edf7; --mut:#8a98ad; --cy:#22d3ee; --gr:#4ade80; --vi:#8b5cf6; --warn:#fbbf24;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace; --sans:Inter,"Segoe UI",system-ui,sans-serif;
+}
+[dir=rtl]{ --sans:Cairo,"Segoe UI",Tahoma,sans-serif }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:var(--sans);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--cy);color:#001018}
+.fine, .fine *{cursor:none!important}
+canvas#net{position:fixed;inset:0;z-index:0;pointer-events:none}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;background:
+  radial-gradient(60vw 50vh at 85% 10%,rgba(34,211,238,.10),transparent 60%),
+  radial-gradient(50vw 50vh at 5% 70%,rgba(139,92,246,.10),transparent 60%)}
+main,header,footer{position:relative;z-index:2}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* loader */
+#boot{position:fixed;inset:0;z-index:100;background:#03060d;display:flex;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
+#boot.off{opacity:0;visibility:hidden}
+#boot pre{font-family:var(--mono);font-size:13px;color:var(--gr);line-height:1.9;white-space:pre-wrap;padding:24px;max-width:560px;width:100%}
+#boot .c{color:var(--cy)} #boot .m{color:var(--mut)}
+.caret{display:inline-block;width:.55em;height:1.05em;background:var(--cy);vertical-align:-.15em;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+
+/* nav */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s}
+header.sc{background:rgba(5,10,20,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{direction:ltr;unicode-bidi:isolate;font-family:var(--mono);font-weight:700;font-size:15px;color:var(--cy);letter-spacing:.02em}
+.logo i{color:var(--gr);font-style:normal}
+nav ul{display:flex;gap:26px;list-style:none;font-size:13.5px;color:var(--mut);font-weight:500}
+nav a{transition:.2s;position:relative;padding:4px 0}
+nav a:hover{color:var(--txt)}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--cy);transform:scaleX(0);transition:.25s}
+nav a:hover::after{transform:scaleX(1)}
+.lang{display:flex;gap:4px;font-family:var(--mono);font-size:12px}
+.lang button{background:none;border:1px solid var(--line);color:var(--mut);padding:5px 9px;border-radius:6px;font:inherit;transition:.2s}
+.lang button:hover{color:var(--txt)} .lang button.on{background:var(--cy);color:#001018;border-color:var(--cy);font-weight:700}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:110px 0 60px}
+.hg{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.eyebrow{direction:ltr;unicode-bidi:isolate;text-align:start;font-family:var(--mono);color:var(--gr);font-size:13px;margin-bottom:18px}
+h1{font-size:clamp(40px,6.2vw,76px);line-height:1.04;font-weight:800;letter-spacing:-.025em}
+[dir=rtl] h1{line-height:1.25;letter-spacing:0}
+h1 .g{background:linear-gradient(90deg,var(--cy),var(--vi));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-family:var(--mono);font-size:clamp(15px,2vw,20px);margin-top:20px;color:var(--cy);min-height:1.8em}
+.tag{color:var(--mut);max-width:560px;margin-top:14px;font-size:16.5px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:10px;font-weight:600;font-size:14.5px;border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.btn.p{background:linear-gradient(135deg,var(--cy),#3b82f6);color:#001018;border:0;box-shadow:0 8px 30px -8px rgba(34,211,238,.6)}
+.btn:hover{transform:translateY(-3px)}
+.btn.s:hover{border-color:var(--cy);color:var(--cy)}
+.stats{display:grid;grid-template-columns:repeat(4,auto);gap:30px;margin-top:44px;justify-content:start}
+.stat b{display:block;font-size:30px;font-weight:800;font-family:var(--mono);color:var(--txt)}
+.stat span{font-size:12px;color:var(--mut);display:block;max-width:110px;line-height:1.3}
+
+.ph{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:560px;perspective:900px}
+.ph .halo{position:absolute;width:74%;aspect-ratio:1;bottom:6%;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.32),rgba(139,92,246,.18) 55%,transparent 70%);filter:blur(10px)}
+.ph svg.ring{position:absolute;width:88%;bottom:2%;animation:spin 40s linear infinite;opacity:.55}
+.ph svg.ring.r2{width:70%;bottom:9%;animation-duration:26s;animation-direction:reverse;opacity:.4}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ph .tilt{position:relative;transition:transform .15s ease-out;transform-style:preserve-3d;width:fit-content;max-width:100%}
+.ph img{width:auto;max-width:100%;max-height:min(80vh,640px);display:block;filter:drop-shadow(0 20px 40px rgba(0,0,0,.55));-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.chip{position:absolute;font-family:var(--mono);font-size:12px;padding:7px 12px;border-radius:8px;background:rgba(8,16,30,.8);border:1px solid var(--line);backdrop-filter:blur(8px);color:var(--cy);animation:fl 6s ease-in-out infinite;white-space:nowrap}
+.chip.a{top:12%;inset-inline-start:2%}.chip.b{top:30%;inset-inline-end:-2%;animation-delay:-2s;color:var(--gr)}
+.chip.c{bottom:30%;inset-inline-start:-4%;animation-delay:-4s;color:#c4b5fd}.chip.d{bottom:16%;inset-inline-end:2%;animation-delay:-1s;color:var(--warn)}
+@keyframes fl{50%{transform:translateY(-12px)}}
+
+/* sections */
+section{padding:96px 0;position:relative}
+.sh{display:flex;align-items:baseline;gap:14px;margin-bottom:12px}
+.sh .n{font-family:var(--mono);color:var(--cy);font-size:14px}
+h2{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-.02em;line-height:1.2}
+[dir=rtl] h2{letter-spacing:0}
+.sub{color:var(--mut);max-width:640px;margin-bottom:38px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+
+.about{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:start}
+.about p{color:#c3cee0;font-size:16.5px;margin-bottom:16px}
+.about p b{color:var(--txt)}
+.term{background:rgba(4,9,18,.9);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-family:var(--mono);font-size:13px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.term .bar{display:flex;gap:7px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.03)}
+.term .bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.term .bar i:nth-child(2){background:#febc2e}.term .bar i:nth-child(3){background:#28c840}
+.term .bar span{margin-inline-start:10px;color:var(--mut);font-size:12px}
+.term .body{padding:18px 18px 20px;direction:ltr;text-align:left}
+.term .l{margin-bottom:7px}.term .pr{color:var(--gr)}.term .k{color:var(--cy)}.term .v{color:#e6edf7}
+
+.grid{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;position:relative;overflow:hidden;transition:.3s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--mx,50%) var(--my,0%),rgba(34,211,238,.13),transparent 60%);opacity:0;transition:.3s}
+.card:hover{transform:translateY(-5px);border-color:rgba(34,211,238,.45)}
+.card:hover::before{opacity:1}
+.card .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(139,92,246,.18));border:1px solid var(--line);margin-bottom:16px}
+.card h3{font-size:17.5px;margin-bottom:8px;font-weight:700}
+.card p{color:var(--mut);font-size:14.5px}
+.card.hl{border-color:rgba(74,222,128,.4)}
+.live{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;color:var(--gr);margin-top:12px}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gr);box-shadow:0 0 0 0 rgba(74,222,128,.7);animation:pu 1.8s infinite}
+@keyframes pu{70%{box-shadow:0 0 0 9px transparent}}
+
+.tl{position:relative;padding-inline-start:30px;border-inline-start:1px solid var(--line);margin-inline-start:6px}
+.job{position:relative;margin-bottom:34px}
+.job::before{content:"";position:absolute;inset-inline-start:-37px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--cy)}
+.job.cur::before{background:var(--gr);border-color:var(--gr);box-shadow:0 0 0 6px rgba(74,222,128,.15)}
+.job .top{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+.job h3{font-size:20px;font-weight:700}
+.job .co{color:var(--cy);font-weight:600}
+.job .dt{font-family:var(--mono);font-size:12.5px;color:var(--mut);margin-inline-start:auto}
+.job ul{margin-top:10px;list-style:none}
+.job li{position:relative;padding-inline-start:20px;color:#b9c5d8;margin-bottom:6px;font-size:15px}
+.job li::before{content:"›";position:absolute;inset-inline-start:2px;color:var(--cy);font-weight:700}
+[dir=rtl] .job li::before{content:"‹"}
+
+.sk{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sk h3{font-family:var(--mono);font-size:13px;color:var(--cy);margin-bottom:14px;font-weight:500;letter-spacing:.04em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);transition:.2s;color:#cbd5e5}
+.chips span:hover{border-color:var(--cy);color:var(--cy);transform:translateY(-2px)}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.li2{list-style:none}
+.li2 li{padding:12px 0;border-bottom:1px solid var(--line);color:#c3cee0;font-size:15px}
+.li2 li:last-child{border:0}
+.li2 small{display:block;color:var(--mut);font-size:12.5px;font-family:var(--mono)}
+
+.contact{text-align:center}
+.contact .box{max-width:760px;margin:0 auto;padding:54px 30px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(34,211,238,.08),rgba(139,92,246,.08));position:relative;overflow:hidden}
+.contact p{color:var(--mut);max-width:520px;margin:12px auto 28px}
+.cl{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.sig{margin-top:44px;direction:ltr}
+.sig .s{font-family:"Mrs Saint Delafield",cursive;font-size:clamp(64px,10vw,104px);line-height:1;color:#e8f4ff;display:inline-block;clip-path:inset(0 100% 0 0);transform:rotate(-4deg);text-shadow:0 0 22px rgba(34,211,238,.45)}
+.sig.in .s{animation:wr 2.6s .2s cubic-bezier(.6,.1,.3,1) forwards}
+@keyframes wr{to{clip-path:inset(0 0 0 0)}}
+.sig .u{height:2px;width:0;margin:6px auto 0;background:linear-gradient(90deg,transparent,var(--cy),transparent);transition:width 1.6s 1.8s}
+.sig.in .u{width:min(320px,70%)}
+.sig small{display:block;margin-top:10px;font-family:var(--mono);font-size:11.5px;color:var(--mut)}
+footer{padding:30px 0 44px;text-align:center;color:var(--mut);font-family:var(--mono);font-size:12px;border-top:1px solid var(--line)}
+footer b{color:var(--gr);font-weight:500}
+
+/* cursor */
+#cd,#cr{position:fixed;top:0;left:0;z-index:200;pointer-events:none;display:none}
+.fine #cd,.fine #cr{display:block}
+#cd{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--cy)}
+#cr{width:36px;height:36px;margin:-18px 0 0 -18px;border:1px solid rgba(34,211,238,.7);border-radius:50%;transition:width .2s,height .2s,margin .2s,background .2s,border-color .2s}
+#cr::before,#cr::after{content:"";position:absolute;background:rgba(34,211,238,.7)}
+#cr::before{left:50%;top:-6px;bottom:-6px;width:1px;margin-left:-.5px;opacity:.45}
+#cr::after{top:50%;left:-6px;right:-6px;height:1px;margin-top:-.5px;opacity:.45}
+#cr.h{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(34,211,238,.1);border-color:var(--gr)}
+#cr.dn{width:24px;height:24px;margin:-12px 0 0 -12px}
+
+@media(max-width:900px){
+  nav ul{display:none}
+  .hg,.about,.two{grid-template-columns:1fr}
+  .g3,.sk{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,auto)}
+  .ph{min-height:0;order:-1;margin-bottom:-20px}
+  .ph img{max-height:46vh}
+  .chip{font-size:10.5px;padding:5px 9px}
+  .hero{padding-top:90px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.sig .s{clip-path:none}}
+</style>
+</head>
+<body>
+<div id="boot"><pre id="bootTxt"></pre></div>
+<canvas id="net"></canvas><div class="grain"></div>
+<div id="cd"></div><div id="cr"></div>
+
+<header id="hd"><div class="wrap nav">
+  <a href="#top" class="logo">&lt;<i>oj</i>/&gt; oussema.jelloul</a>
+  <nav><ul id="menu"></ul></nav>
+  <div class="lang"><button data-l="fr">FR</button><button data-l="en">EN</button><button data-l="ar">AR</button></div>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap hg">
+  <div>
+    <div class="eyebrow" id="eyebrow">// whoami</div>
+    <h1><span id="nm1">Oussema</span> <span class="g" id="nm2">Jelloul</span></h1>
+    <div class="role"><span id="typed"></span><span class="caret"></span></div>
+    <p class="tag" id="tag"></p>
+    <div class="cta"><a class="btn p" href="#path" id="cta1"></a><a class="btn s" href="#contact" id="cta2"></a></div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="ph" id="ph">
+    <div class="halo"></div>
+    <svg class="ring" viewBox="0 0 200 200" fill="none"><circle cx="100" cy="100" r="98" stroke="#22d3ee" stroke-width=".6" stroke-dasharray="2 6"/><circle cx="100" cy="2" r="2.2" fill="#22d3ee"/></svg>
+    <svg class="ring r2" viewBox="0 0 200 200" fill="none"><circle cx="100" cy="100" r="98" stroke="#8b5cf6" stroke-width=".6" stroke-dasharray="14 8"/><circle cx="198" cy="100" r="2.2" fill="#8b5cf6"/></svg>
+    <div class="tilt" id="tilt"><img src="oussema.png" alt="Oussema Jelloul" width="770" height="1115" fetchpriority="high">
+      <span class="chip a">TPE · SDK</span><span class="chip b">SAV · Akeed</span><span class="chip c">IT Security</span><span class="chip d">Bornes de paiement</span></div>
+  </div>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <div class="sh"><span class="n">01</span><h2 data-dc id="h-about"></h2></div>
+  <div class="about rv"><div id="aboutTxt"></div>
+    <div class="term"><div class="bar"><i></i><i></i><i></i><span>oussema@akeed ~ </span></div><div class="body" id="term"></div></div></div>
+</div></section>
+
+<section id="akeed"><div class="wrap">
+  <div class="sh"><span class="n">02</span><h2 data-dc id="h-akeed"></h2></div>
+  <p class="sub" id="s-akeed"></p>
+  <div class="grid g3" id="akeedCards"></div>
+</div></section>
+
+<section id="path"><div class="wrap">
+  <div class="sh"><span class="n">03</span><h2 data-dc id="h-path"></h2></div>
+  <p class="sub" id="s-path"></p>
+  <div class="tl" id="tl"></div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <div class="sh"><span class="n">04</span><h2 data-dc id="h-skills"></h2></div>
+  <div class="sk" id="sk" style="margin-top:30px"></div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <div class="sh"><span class="n">05</span><h2 data-dc id="h-projects"></h2></div>
+  <div class="grid g3" id="pj" style="margin-top:30px"></div>
+  <div class="two" style="margin-top:44px">
+    <div class="card"><h3 id="h-edu"></h3><ul class="li2" id="edu"></ul></div>
+    <div class="card"><h3 id="h-stg"></h3><ul class="li2" id="stg"></ul></div>
+  </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <div class="box rv">
+    <div class="sh" style="justify-content:center"><span class="n">06</span><h2 data-dc id="h-contact"></h2></div>
+    <p id="ctxt"></p>
+    <div class="cl"><a class="btn p" id="mail" href="#"></a><a class="btn s" id="tel" href="#"></a></div>
+    <div class="sig" id="sig"><div class="s">Oussema Jelloul</div><div class="u"></div><small id="sigc"></small></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> Oussema Jelloul · <b>🔒 TLS</b> · <span id="fcap"></span></div></footer>
+
+<script>
+/* ---------- contact data (obfuscated against scrapers) ---------- */
+const EM=atob("amVsbG91bC5vdXNzZW1hQGdtYWlsLmNvbQ=="), PH=atob("KzIxNjIyNTEyMTk4");
+
+/* ---------- content ---------- */
+const D={
+fr:{dir:"ltr",menu:["À propos","Akeed","Parcours","Compétences","Projets","Contact"],
+ roles:["Responsable SAV","Terminaux de paiement (TPE)","Bornes de paiement","IT & Sécurité"],
+ tag:"Je réponds du service après-vente chez Akeed : je teste et valide des terminaux de paiement, des périphériques et des bornes, avec les équipes embarquées.",
+ cta1:"Voir mon parcours",cta2:"Me contacter",
+ stats:[["8+","années d’expérience"],["80+","postes supervisés"],["TPE","bancaires & non bancaires"],["3","langues"]],
+ about:{h:"À propos de moi",p:[
+  "Je m’appelle <b>Oussema Jelloul</b>, je vis à <b>Sousse</b> et je travaille dans l’IT depuis plus de <b>8 ans</b> : support, réseaux, sécurité, automatisation.",
+  "Aujourd’hui, en tant que <b>Responsable SAV chez Akeed</b>, je suis au cœur de la monétique : je travaille sur les <b>TPE bancaires et non bancaires</b>, je teste leurs <b>périphériques avec le SDK</b> et je collabore chaque jour avec les équipes du département systèmes embarqués.",
+  "Je suis aussi sur les <b>bornes de paiement</b>, comme la borne <b>Farhat Hached</b>, un projet sur lequel je travaille actuellement. Mon approche : comprendre le problème à la racine, tester sérieusement, livrer une solution fiable."],
+  term:[["whoami","oussema.jelloul"],["role","Responsable SAV @ Akeed"],["location","Sousse, Tunisie"],["focus","TPE · SDK · bornes de paiement"],["langs","ar · fr · en"],["status","en poste — 2026 → présent"]]},
+ akeed:{h:"Ce que je fais chez Akeed",s:"Le SAV vu de l’intérieur : du diagnostic terrain à la validation avec les équipes embarquées.",cards:[
+  ["🛠️","Service après-vente","Prise en charge, diagnostic et résolution des incidents sur les terminaux et les bornes."],
+  ["💳","TPE bancaires & non bancaires","Je travaille sur les deux familles de terminaux de paiement."],
+  ["🔌","SDK & périphériques","Tests et validation des périphériques de TPE à travers le SDK."],
+  ["🏧","Bornes de paiement","Mise en service et suivi de bornes, comme la borne Farhat Hached.","live:projet en cours"],
+  ["⚙️","Équipes embarquées","Travail quotidien avec le département systèmes embarqués pour qualifier et corriger les anomalies."],
+  ["✅","Tests & validation","Scénarios de test et retours précis pour fiabiliser chaque livraison."]]},
+ path:{h:"Parcours professionnel",s:"Des infrastructures IT à la monétique.",jobs:[
+  ["Responsable SAV","Akeed","2026 — Présent",["Pilotage du service après-vente terminaux & bornes de paiement.","Tests de TPE bancaires et non bancaires, validation des périphériques via le SDK.","Collaboration avec les équipes du département systèmes embarqués.","Bornes de paiement (ex. Farhat Hached) — en cours."]],
+  ["Responsable Informatique","BSM Call Center — Sousse","2022 — 2026",["Supervision de 80+ postes (fibre optique & VoIP), monitoring et conformité.","Robots de détection des sites interdits ; détection préventive des coupures réseau.","Pointage biométrique, vidéosurveillance, contrôle d’accès, outils web internes."]],
+  ["Responsable Informatique","SOMEDCOM / SITC — Sousse","2020 — 2022",["Domotique, alarmes & vidéosurveillance ; maintenance réseau.","Installation de systèmes VoIP ; sites web dynamiques pour clients."]],
+  ["Technicien Informatique","Arab Technologie & Service","2017 — 2018",["Maintenance hardware & software, sécurisation des postes, support utilisateurs."]]]},
+ skills:{h:"Compétences",g:[["monétique & sav",["Support SAV","Diagnostic","TPE bancaires","TPE non bancaires","SDK TPE","Périphériques","Bornes de paiement","Tests & validation"]],["infra & sécurité",["Réseaux","IT Security","Monitoring","VoIP","Fibre optique","Windows","Linux","DNS","IIS"]],["dev & automation",["HTML","CSS","PHP","Java","Automatisation","Outils web internes"]]]},
+ projects:{h:"Projets & formation",p:[["Gestion de files d’attente (CNAM)","Système de gestion de files d’attente."],["Caméras & alarmes","Installation de caméras et de systèmes d’alarme."],["Sites web dynamiques","Développement HTML / CSS / PHP pour clients professionnels."],["Serveurs DNS & IIS","Mise en place de serveurs DNS, domaines et IIS."],["Bornes de paiement","Mise en service et suivi — borne Farhat Hached (en cours)."],["Automatisation","Robots de détection de sites interdits et de coupures réseau."]],
+  eh:"Formation",e:[["BTS Technicien supérieur en télécommunication — option Informatique","CSFE Sousse · 2018 – 2020"],["BTP Maintenance systèmes micro-informatique","CSFE Sousse · 2015 – 2017"]],
+  sh:"Stages techniques",s:[["Tunisie Télécom","CSC Sousse"],["TAV Information Services","Aéroport de Monastir"],["Technology Computer Company","Sousse"],["Société Nouvel Ascenseur","Sousse"]]},
+ contact:{h:"Parlons-en",t:"Un projet, une question sur la monétique ou l’IT ? Écrivez-moi, je réponds volontiers.",sig:"signé de ma main",cap:"Fait avec soin à Sousse"}},
+
+en:{dir:"ltr",menu:["About","Akeed","Experience","Skills","Projects","Contact"],
+ roles:["After-Sales Service Manager","Payment Terminals (POS)","Payment Kiosks","IT & Security"],
+ tag:"I run after-sales at Akeed: testing and validating payment terminals, peripherals and kiosks, side by side with the embedded-systems teams.",
+ cta1:"See my experience",cta2:"Get in touch",
+ stats:[["8+","years of experience"],["80+","workstations supervised"],["POS","bank & non-bank"],["3","languages"]],
+ about:{h:"About me",p:[
+  "I’m <b>Oussema Jelloul</b>, based in <b>Sousse, Tunisia</b>, and I’ve worked in IT for over <b>8 years</b>: support, networks, security, automation.",
+  "Today, as <b>After-Sales Service Manager at Akeed</b>, I’m at the heart of payments: I work on <b>bank and non-bank POS terminals</b>, test their <b>peripherals with the SDK</b>, and collaborate daily with the embedded-systems department.",
+  "I’m also working on <b>payment kiosks</b>, such as the <b>Farhat Hached</b> kiosk, a project currently underway. My approach: understand the root cause, test thoroughly, deliver something reliable."],
+  term:[["whoami","oussema.jelloul"],["role","After-Sales Service Manager @ Akeed"],["location","Sousse, Tunisia"],["focus","POS · SDK · payment kiosks"],["langs","ar · fr · en"],["status","employed — 2026 → present"]]},
+ akeed:{h:"What I do at Akeed",s:"After-sales from the inside: from field diagnosis to validation with the embedded teams.",cards:[
+  ["🛠️","After-sales service","Intake, diagnosis and resolution of incidents on terminals and kiosks."],
+  ["💳","Bank & non-bank POS","I work on both families of payment terminals."],
+  ["🔌","SDK & peripherals","Testing and validating POS peripherals through the SDK."],
+  ["🏧","Payment kiosks","Commissioning and follow-up of kiosks, like the Farhat Hached kiosk.","live:ongoing project"],
+  ["⚙️","Embedded teams","Daily work with the embedded-systems department to qualify and fix anomalies."],
+  ["✅","Testing & validation","Test scenarios and precise feedback to make every delivery reliable."]]},
+ path:{h:"Professional experience",s:"From IT infrastructure to payments.",jobs:[
+  ["After-Sales Service Manager","Akeed","2026 — Present",["Leading after-sales for payment terminals & kiosks.","Testing bank and non-bank POS, validating peripherals via the SDK.","Working with the embedded-systems department teams.","Payment kiosks (e.g. Farhat Hached) — ongoing."]],
+  ["IT Manager","BSM Call Center — Sousse","2022 — 2026",["Supervised 80+ workstations (fibre & VoIP), monitoring and compliance.","Bots detecting prohibited websites; preventive network-outage detection.","Biometric attendance, CCTV, access control, internal web tools."]],
+  ["IT Manager","SOMEDCOM / SITC — Sousse","2020 — 2022",["Home automation, alarms & CCTV; network maintenance.","VoIP installation; dynamic websites for clients."]],
+  ["IT Technician","Arab Technologie & Service","2017 — 2018",["Hardware & software maintenance, workstation hardening, user support."]]]},
+ skills:{h:"Skills",g:[["payments & after-sales",["After-sales support","Diagnostics","Bank POS","Non-bank POS","POS SDK","Peripherals","Payment kiosks","Testing & validation"]],["infra & security",["Networks","IT Security","Monitoring","VoIP","Fibre optic","Windows","Linux","DNS","IIS"]],["dev & automation",["HTML","CSS","PHP","Java","Automation","Internal web tools"]]]},
+ projects:{h:"Projects & education",p:[["Queue management (CNAM)","Queue management system."],["Cameras & alarms","Installation of CCTV cameras and alarm systems."],["Dynamic websites","HTML / CSS / PHP development for business clients."],["DNS & IIS servers","Setup of DNS servers, domains and IIS."],["Payment kiosks","Commissioning and follow-up — Farhat Hached kiosk (ongoing)."],["Automation","Bots detecting prohibited sites and network outages."]],
+  eh:"Education",e:[["Higher Technician Diploma (BTS) in Telecommunications — IT option","CSFE Sousse · 2018 – 2020"],["Vocational Diploma (BTP) in Microcomputer Systems Maintenance","CSFE Sousse · 2015 – 2017"]],
+  sh:"Technical internships",s:[["Tunisie Télécom","CSC Sousse"],["TAV Information Services","Monastir Airport"],["Technology Computer Company","Sousse"],["Société Nouvel Ascenseur","Sousse"]]},
+ contact:{h:"Let’s talk",t:"A project, or a question about payments or IT? Write to me, I’m happy to reply.",sig:"signed by hand",cap:"Crafted with care in Sousse"}},
+
+ar:{dir:"rtl",menu:["نبذة","Akeed","المسار","المهارات","المشاريع","التواصل"],
+ roles:["مسؤول خدمة ما بعد البيع","أجهزة الدفع الإلكتروني (TPE)","أكشاك الدفع","تكنولوجيا المعلومات والأمن"],
+ tag:"أتولّى خدمة ما بعد البيع في Akeed: أختبر وأتحقق من أجهزة الدفع وملحقاتها وأكشاك الدفع، بالتعاون مع فرق الأنظمة المضمّنة.",
+ cta1:"اطّلع على مساري",cta2:"تواصل معي",
+ stats:[["8+","سنوات خبرة"],["80+","محطة عمل تحت الإشراف"],["TPE","بنكية وغير بنكية"],["3","لغات"]],
+ about:{h:"نبذة عنّي",p:[
+  "أنا <b>أسامة جلول</b>، من <b>سوسة</b>، وأعمل في تكنولوجيا المعلومات منذ أكثر من <b>8 سنوات</b>: الدعم والشبكات والأمن والأتمتة.",
+  "أعمل اليوم <b>مسؤول خدمة ما بعد البيع في Akeed</b>، في قلب مجال الدفع الإلكتروني: أشتغل على أجهزة <b>TPE البنكية وغير البنكية</b>، وأختبر <b>ملحقاتها عبر SDK</b>، وأتعاون يوميًا مع فرق قسم الأنظمة المضمّنة.",
+  "أشتغل أيضًا على <b>أكشاك الدفع</b> مثل كشك <b>فرحات حشاد</b>، وهو مشروع جارٍ حاليًا. منهجي: فهم المشكل من جذوره، والاختبار الجدي، وتسليم حل موثوق."],
+  term:[["whoami","oussema.jelloul"],["role","مسؤول ما بعد البيع @ Akeed"],["location","سوسة، تونس"],["focus","TPE · SDK · أكشاك الدفع"],["langs","ar · fr · en"],["status","في الوظيفة — 2026 → اليوم"]]},
+ akeed:{h:"ماذا أفعل في Akeed",s:"خدمة ما بعد البيع من الداخل: من التشخيص الميداني إلى التحقق مع الفرق المضمّنة.",cards:[
+  ["🛠️","خدمة ما بعد البيع","استقبال الأعطال وتشخيصها وحلّها على مستوى الأجهزة والأكشاك."],
+  ["💳","TPE بنكية وغير بنكية","أشتغل على العائلتين من أجهزة الدفع."],
+  ["🔌","SDK والملحقات","اختبار الملحقات والتحقق منها عبر SDK الخاص بالـ TPE."],
+  ["🏧","أكشاك الدفع","تركيز ومتابعة الأكشاك مثل كشك فرحات حشاد.","live:مشروع جارٍ"],
+  ["⚙️","الفرق المضمّنة","عمل يومي مع قسم الأنظمة المضمّنة لتحليل الأعطال وتصحيحها."],
+  ["✅","الاختبار والتحقق","سيناريوهات اختبار وملاحظات دقيقة لجعل كل تسليم موثوقًا."]]},
+ path:{h:"المسار المهني",s:"من البنية التحتية إلى الدفع الإلكتروني.",jobs:[
+  ["مسؤول خدمة ما بعد البيع","Akeed","2026 — إلى اليوم",["قيادة خدمة ما بعد البيع لأجهزة وأكشاك الدفع.","اختبار TPE البنكية وغير البنكية والتحقق من الملحقات عبر SDK.","العمل مع فرق قسم الأنظمة المضمّنة.","أكشاك الدفع (مثل فرحات حشاد) — جارٍ."]],
+  ["مسؤول إعلامية","BSM Call Center — سوسة","2022 — 2026",["الإشراف على أكثر من 80 محطة عمل (ألياف وVoIP) والمراقبة والامتثال.","روبوتات لكشف المواقع المحظورة وكشف استباقي لانقطاعات الشبكة.","الحضور البيومتري والمراقبة بالكاميرات والتحكم في الدخول وأدوات ويب داخلية."]],
+  ["مسؤول إعلامية","SOMEDCOM / SITC — سوسة","2020 — 2022",["المنازل الذكية وأنظمة الإنذار والمراقبة؛ صيانة الشبكات.","تركيز أنظمة VoIP ومواقع ويب ديناميكية للحرفاء."]],
+  ["تقني إعلامية","Arab Technologie & Service","2017 — 2018",["صيانة العتاد والبرمجيات وتأمين محطات العمل ودعم المستعملين."]]]},
+ skills:{h:"المهارات",g:[["الدفع وما بعد البيع",["دعم ما بعد البيع","التشخيص","TPE بنكية","TPE غير بنكية","SDK","الملحقات","أكشاك الدفع","الاختبار والتحقق"]],["البنية والأمن",["الشبكات","أمن المعلومات","المراقبة","VoIP","الألياف الضوئية","Windows","Linux","DNS","IIS"]],["التطوير والأتمتة",["HTML","CSS","PHP","Java","الأتمتة","أدوات ويب داخلية"]]]},
+ projects:{h:"المشاريع والتكوين",p:[["إدارة الطوابير (CNAM)","نظام إدارة طوابير الانتظار."],["كاميرات وإنذار","تركيز كاميرات المراقبة وأنظمة الإنذار."],["مواقع ديناميكية","تطوير HTML / CSS / PHP لحرفاء مهنيين."],["خوادم DNS وIIS","إعداد خوادم DNS والنطاقات وIIS."],["أكشاك الدفع","تركيز ومتابعة — كشك فرحات حشاد (جارٍ)."],["الأتمتة","روبوتات لكشف المواقع المحظورة وانقطاعات الشبكة."]],
+  eh:"التكوين",e:[["شهادة تقني سامٍ في الاتصالات — اختصاص إعلامية (BTS)","CSFE سوسة · 2018 – 2020"],["شهادة كفاءة مهنية في صيانة أنظمة الإعلامية الدقيقة (BTP)","CSFE سوسة · 2015 – 2017"]],
+  sh:"التربصات التقنية",s:[["اتصالات تونس","CSC سوسة"],["TAV Information Services","مطار المنستير"],["Technology Computer Company","سوسة"],["Société Nouvel Ascenseur","سوسة"]]},
+ contact:{h:"لنتحدّث",t:"مشروع أو سؤال حول الدفع الإلكتروني أو الإعلامية؟ راسلني وسأردّ بكل سرور.",sig:"بتوقيعي",cap:"صُنع بعناية في سوسة"}}
+};
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let L="fr", typeTimer;
+
+/* ---------- decrypt text effect ---------- */
+const GL="01<>/{}[]#$%&*+=?";
+function decrypt(el,text,dur=900){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){el.textContent=text;return}
+  const n=text.length,t0=performance.now();
+  (function f(t){
+    const p=Math.min(1,(t-t0)/dur); let o="";
+    for(let i=0;i<n;i++){const c=text[i]; o+= c===" "||i<p*n ? c : GL[Math.random()*GL.length|0]}
+    el.textContent=o; if(p<1) requestAnimationFrame(f); else el.textContent=text;
+  })(t0);
+}
+
+/* ---------- render ---------- */
+function render(l){
+  L=l; const d=D[l];
+  document.documentElement.lang=l; document.documentElement.dir=d.dir;
+  $$(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
+  const ids=["about","akeed","path","skills","projects","contact"];
+  $("#menu").innerHTML=ids.map((id,i)=>`<li><a href="#${id}">${d.menu[i]}</a></li>`).join("");
+  $("#tag").textContent=d.tag; $("#cta1").textContent=d.cta1+" →"; $("#cta2").textContent=d.cta2;
+  $("#stats").innerHTML=d.stats.map(s=>`<div class="stat"><b dir="ltr">${s[0]}</b><span>${s[1]}</span></div>`).join("");
+  $("#h-about").dataset.t=d.about.h; $("#h-akeed").dataset.t=d.akeed.h; $("#h-path").dataset.t=d.path.h;
+  $("#h-skills").dataset.t=d.skills.h; $("#h-projects").dataset.t=d.projects.h; $("#h-contact").dataset.t=d.contact.h;
+  $$("[data-dc]").forEach(h=>h.textContent=h.dataset.t);
+  $("#aboutTxt").innerHTML=d.about.p.map(p=>`<p>${p}</p>`).join("");
+  $("#term").innerHTML=d.about.term.map(r=>`<div class="l"><span class="pr">$</span> <span class="k">${r[0]}</span> <span class="v">→ ${r[1]}</span></div>`).join("")+`<div class="l"><span class="pr">$</span> <span class="caret"></span></div>`;
+  $("#s-akeed").textContent=d.akeed.s;
+  $("#akeedCards").innerHTML=d.akeed.cards.map(c=>`<div class="card rv${c[3]?" hl":""}"><div class="ic">${c[0]}</div><h3>${c[1]}</h3><p>${c[2]}</p>${c[3]?`<span class="live">${c[3].slice(5)}</span>`:""}</div>`).join("");
+  $("#s-path").textContent=d.path.s;
+  $("#tl").innerHTML=d.path.jobs.map((j,i)=>`<div class="job rv${i?"":" cur"}"><div class="top"><h3>${j[0]}</h3><span class="co">${j[1]}</span><span class="dt" dir="ltr">${j[2]}</span></div><ul>${j[3].map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+  $("#sk").innerHTML=d.skills.g.map(g=>`<div class="card rv"><h3 dir="ltr">~/${g[0]}</h3><div class="chips">${g[1].map(x=>`<span>${x}</span>`).join("")}</div></div>`).join("");
+  $("#pj").innerHTML=d.projects.p.map(p=>`<div class="card rv"><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join("");
+  $("#h-edu").textContent=d.projects.eh; $("#h-stg").textContent=d.projects.sh;
+  $("#edu").innerHTML=d.projects.e.map(e=>`<li>${e[0]}<small>${e[1]}</small></li>`).join("");
+  $("#stg").innerHTML=d.projects.s.map(e=>`<li>${e[0]}<small>${e[1]}</small></li>`).join("");
+  $("#ctxt").textContent=d.contact.t; $("#sigc").textContent=d.contact.sig; $("#fcap").textContent=d.contact.cap;
+  $("#mail").textContent="✉  "+EM; $("#mail").href="mailto:"+EM;
+  const pf=PH.replace(/(\+216)(\d{2})(\d{3})(\d{3})/,"$1 $2 $3 $4");
+  $("#tel").textContent="☎  "+pf; $("#tel").href="tel:"+PH;
+  $("#yr").textContent=new Date().getFullYear();
+  try{localStorage.setItem("lang",l)}catch(e){}
+  observe(); bindCards(); startTyping();
+}
+
+/* ---------- typing roles ---------- */
+function startTyping(){
+  clearTimeout(typeTimer); const roles=D[L].roles, el=$("#typed"); let r=0,i=0,del=false;
+  (function tick(){
+    const w=roles[r]; el.textContent=w.slice(0,i);
+    if(!del&&i===w.length){del=true;typeTimer=setTimeout(tick,1500);return}
+    if(del&&i===0){del=false;r=(r+1)%roles.length}
+    i+=del?-1:1; typeTimer=setTimeout(tick,del?28:60);
+  })();
+}
+
+/* ---------- reveal on scroll ---------- */
+let io;
+function observe(){
+  io&&io.disconnect();
+  io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return; e.target.classList.add("in");
+    const h=e.target.querySelector&&e.target.querySelector("[data-dc]"); if(h&&!h.dataset.done){h.dataset.done=1;decrypt(h,h.dataset.t)}
+    io.unobserve(e.target);
+  }),{threshold:.15});
+  $$(".rv").forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+"ms";io.observe(el)});
+  $$(".sh").forEach(el=>{el.classList.add("rv");io.observe(el)});
+  const sig=$("#sig"); io.observe(sig);
+}
+function bindCards(){
+  $$(".card").forEach(c=>c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")}));
+}
+
+/* ---------- header ---------- */
+addEventListener("scroll",()=>$("#hd").classList.toggle("sc",scrollY>20),{passive:true});
+$$(".lang button").forEach(b=>b.onclick=()=>render(b.dataset.l));
+
+/* ---------- photo tilt ---------- */
+const ph=$("#ph"),tl=$("#tilt");
+ph.addEventListener("pointermove",e=>{const r=ph.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tl.style.transform=`rotateY(${x*10}deg) rotateX(${-y*7}deg)`});
+ph.addEventListener("pointerleave",()=>tl.style.transform="");
+
+/* ---------- cursor + network + code trail ---------- */
+const fine=matchMedia("(pointer:fine)").matches && !matchMedia("(prefers-reduced-motion:reduce)").matches;
+const cv=$("#net"),cx=cv.getContext("2d"); let W,H,DPR=Math.min(devicePixelRatio||1,2),nodes=[],mouse={x:-999,y:-999},trail=[];
+function size(){W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+"px";cv.style.height=H+"px";cx.setTransform(DPR,0,0,DPR,0,0);
+  const n=Math.min(95,Math.floor(W*H/17000));nodes=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))}
+size(); addEventListener("resize",size);
+addEventListener("pointermove",e=>{mouse.x=e.clientX;mouse.y=e.clientY;
+  if(fine&&Math.random()<.45)trail.push({x:e.clientX,y:e.clientY,c:Math.random()<.5?"0":"1",life:1,vy:.25+Math.random()*.4,vx:(Math.random()-.5)*.6})});
+addEventListener("pointerleave",()=>{mouse.x=mouse.y=-999});
+function frame(){
+  cx.clearRect(0,0,W,H);
+  for(const p of nodes){
+    const dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.hypot(dx,dy);
+    if(d<140){p.x+=dx/d*.9;p.y+=dy/d*.9}
+    p.x+=p.vx;p.y+=p.vy; if(p.x<0||p.x>W)p.vx*=-1; if(p.y<0||p.y>H)p.vy*=-1;
+  }
+  for(let i=0;i<nodes.length;i++){const a=nodes[i];
+    for(let j=i+1;j<nodes.length;j++){const b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<130){cx.strokeStyle=`rgba(80,170,255,${.16*(1-d/130)})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+    const dm=Math.hypot(a.x-mouse.x,a.y-mouse.y);
+    if(dm<190){cx.strokeStyle=`rgba(34,211,238,${.55*(1-dm/190)})`;cx.lineWidth=1.1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(mouse.x,mouse.y);cx.stroke()}
+    cx.fillStyle="rgba(120,200,255,.55)";cx.beginPath();cx.arc(a.x,a.y,1.6,0,6.3);cx.fill();
+  }
+  cx.font="13px JetBrains Mono, monospace";
+  for(let i=trail.length-1;i>=0;i--){const t=trail[i];t.life-=.022;t.y+=t.vy;t.x+=t.vx;
+    if(t.life<=0){trail.splice(i,1);continue}
+    cx.fillStyle=`rgba(74,222,128,${t.life*.9})`;cx.fillText(t.c,t.x,t.y)}
+  requestAnimationFrame(frame);
+}
+frame();
+if(fine){
+  document.documentElement.classList.add("fine");
+  const cd=$("#cd"),cr=$("#cr");let rx=0,ry=0,mx=0,my=0;
+  addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;cd.style.transform=`translate(${mx}px,${my}px)`});
+  (function f(){rx+=(mx-rx)*.18;ry+=(my-ry)*.18;cr.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(f)})();
+  document.addEventListener("pointerover",e=>cr.classList.toggle("h",!!e.target.closest("a,button,.card,.chips span")));
+  addEventListener("pointerdown",()=>cr.classList.add("dn")); addEventListener("pointerup",()=>cr.classList.remove("dn"));
+}
+
+/* ---------- boot sequence ---------- */
+(function boot(){
+  const el=$("#bootTxt"),boot=$("#boot");
+  const lines=[["m","$ ssh oussema@portfolio --secure"],["c","› negotiating TLS 1.3 handshake ........ <span style='color:#4ade80'>OK</span>"],["c","› AES-256-GCM session key ............. <span style='color:#4ade80'>OK</span>"],["c","› decrypting profile: oussema.jelloul . <span style='color:#4ade80'>OK</span>"],["","<b>ACCESS GRANTED</b> <span class='caret'></span>"]];
+  let i=0,out="";const skip=()=>boot.classList.add("off");boot.onclick=skip;
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){skip();return}
+  (function n(){ if(i>=lines.length){setTimeout(skip,450);return}
+    out+=`<div class="${lines[i][0]}">${lines[i][1]}</div>`;el.innerHTML=out;i++;setTimeout(n,i===1?350:380)})();
+  setTimeout(skip,3200);
+})();
+
+/* ---------- init ---------- */
+let first="fr"; try{first=localStorage.getItem("lang")||(navigator.language||"").slice(0,2)}catch(e){}
+render(D[first]?first:"fr");
+setTimeout(()=>{decrypt($("#nm1"),"Oussema",1100);decrypt($("#nm2"),"Jelloul",1300)},500);
+</script>
+</body>
+</html>
