@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   var C = window.PF_CFG;
-  if (!C || !C.key) return;
+  if (!C || !C.url || C.url.indexOf("PASTE") === 0) return;
   try { if (localStorage.getItem("av_admin") === "1") return; } catch (e) {}   // don't count the owner
   var ua = navigator.userAgent || "";
   if (/bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(ua)) return;
@@ -70,10 +70,11 @@
     return "";
   }
 
-  function post(table, row) {
-    return fetch(C.url + "/rest/v1/" + table, {
-      method: "POST", keepalive: true,
-      headers: { "Content-Type": "application/json", apikey: C.key, Authorization: "Bearer " + C.key, Prefer: "return=minimal" },
+  function post(type, row) {
+    row.type = type;
+    return fetch(C.url, {
+      method: "POST", mode: "no-cors", keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(row)
     }).catch(function () {});
   }
@@ -90,7 +91,7 @@
     var s = Math.min(7200, Math.round(active()));
     if (s < 1 || (!force && s === lastSent)) return;
     lastSent = s;
-    post("visit_pings", { site: C.site, sid: sid, visitor: vid, seconds: s });
+    post("ping", { site: C.site, sid: sid, visitor: vid, seconds: s });
   }
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "hidden") { base = active(); start = null; save(); ping(true); }
@@ -102,7 +103,7 @@
   // the visit row: once per browser session
   try { if (sessionStorage.getItem("pf_sent")) return; sessionStorage.setItem("pf_sent", "1"); } catch (e) {}
   function send(hi) {
-    post("visits", {
+    post("visit", {
       site: C.site, path: (location.pathname || "/").slice(0, 200),
       device: device(), os: os(), browser: browser(), model: model(hi).slice(0, 60),
       screen: (screen.width || 0) + "x" + (screen.height || 0),
