@@ -120,7 +120,7 @@
     else { start = Date.now(); }
   });
   window.addEventListener("pagehide", function () { base = active(); start = null; save(); ping(true); });
-  setInterval(function () { if (start) { save(); ping(false); } }, 15000);
+  setInterval(function () { if (start) { save(); ping(false); } }, 10000);
 
   // the visit row: once per browser session
   try { if (sessionStorage.getItem("pf_sent")) return; sessionStorage.setItem("pf_sent", "1"); } catch (e) {}
